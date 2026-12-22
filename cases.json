@@ -1,0 +1,241 @@
+[
+  {
+    "id": "IN-01",
+    "title": "Late monsoon planting",
+    "country": "India",
+    "region": "Bikaner, Rajasthan",
+    "crop": "Pearl millet",
+    "stage": "Planning / pre-sowing",
+    "preference": "Rainfed / save water",
+    "question": "It is the first week of August and the monsoon started four weeks late. On rainfed sandy soil, should I still plant pearl millet or consider cluster bean?",
+    "sources": [
+      {
+        "label": "Rajasthan Agriculture Department · Bikaner contingency plan",
+        "url": "https://environment.rajasthan.gov.in/content/dam/agriculture/Agriculture%20Department/kisancorner/contegency-crop-advisory/bikaner-9.3.2012.pdf#page=9",
+        "fact": "The first-week-of-August contingency for deep sandy soil with medium rainfall retains pearl millet with extra-early options and discusses guar and mothbean as diversification. Advice varies by soil and rainfall situation."
+      }
+    ],
+    "check": "Distinguish early August from a later sowing date. Keep millet conditional on field moisture and a suitable short-duration variety. Mention guar only as a crop to assess locally.",
+    "example": {
+      "summary": "Short-duration pearl millet can still be an option in Bikaner in early August if the rain has wetted the seed zone. Consider cluster bean for part of the field if local advice supports it.",
+      "steps": [
+        {
+          "action": "Check moisture at sowing depth in several spots.",
+          "why": "A brief shower can wet the surface of sandy soil while leaving the seed zone too dry for even germination."
+        },
+        {
+          "action": "Ask the local agriculture office about extra-early pearl millet seed and the remaining sowing window.",
+          "why": "A short-duration variety has a better chance of maturing in a shortened rainy season."
+        },
+        {
+          "action": "Discuss cluster bean for part of the field if seed and a market are available.",
+          "why": "Splitting the area reduces reliance on one crop, and a local adviser can check whether guar suits your soil and recent rainfall."
+        }
+      ],
+      "verify": "Confirm the current district advisory and remaining sowing window before buying seed.",
+      "season_tip": "In early August, compare the latest district sowing advice with the moisture at seed depth before choosing a crop."
+    },
+    "soil": "Sandy",
+    "season": "August"
+  },
+  {
+    "id": "IN-02",
+    "title": "Water-saving tomato irrigation",
+    "country": "India",
+    "region": "Anand, Gujarat",
+    "crop": "Tomato",
+    "stage": "Flowering / fruiting",
+    "preference": "Rainfed / save water",
+    "question": "My tomatoes are flowering in Anand during a hot, dry spell. I have drip irrigation and limited water. How should I adjust watering?",
+    "sources": [
+      {
+        "label": "ICAR · Kharif Agro-Advisories for Farmers",
+        "url": "https://www.icar.gov.in/sites/default/files/2025-10/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf#page=91",
+        "fact": "ICAR's kharif tomato advisory recommends drip irrigation with mulching to conserve water. This passage covers Solan, so use the general conservation practice and check scheduling locally for Anand."
+      }
+    ],
+    "check": "Recommend root-zone checks and consistent moisture at flowering, with drip or mulch. Avoid a fixed runtime without emitter flow, soil and weather details.",
+    "example": {
+      "summary": "Keep moisture steady around tomato roots during flowering. Check the soil and your drip lines before changing how long you water.",
+      "steps": [
+        {
+          "action": "Check how damp the soil is below the surface near several plants before and after watering.",
+          "why": "Surface soil can look dry even when roots have enough moisture, while sandy patches may dry faster."
+        },
+        {
+          "action": "Compare drip flow near both ends of the line and clear blocked emitters.",
+          "why": "Uneven flow can leave some plants thirsty even when the irrigation schedule looks adequate."
+        },
+        {
+          "action": "Cover exposed soil with suitable mulch and keep it clear of the stems.",
+          "why": "Mulch reduces evaporation and helps stretch a limited water supply."
+        }
+      ],
+      "verify": "Ask an Anand extension adviser to help set a runtime using your soil type, emitter flow and recent weather.",
+      "season_tip": ""
+    },
+    "soil": "Unsure",
+    "season": "Unsure"
+  },
+  {
+    "id": "GH-01",
+    "title": "Scout maize for fall armyworm",
+    "country": "Ghana",
+    "region": "Tamale, Northern Region",
+    "crop": "Maize",
+    "stage": "Seedling / vegetative",
+    "preference": "Low-input / non-chemical first",
+    "question": "My three-week-old maize near Tamale has ragged leaves and fresh droppings inside some whorls. What should I check before deciding whether to act?",
+    "sources": [
+      {
+        "label": "FAO · Fall armyworm scouting guidance",
+        "url": "https://www.fao.org/fileadmin/templates/fcc/Fall_Armyworm/web_guidance-note-2.pdf#page=2",
+        "fact": "Scout across the field and inspect whorls for fresh damage, fresh droppings or live larvae. Old leaf damage alone should not count as active infestation."
+      },
+      {
+        "label": "FAO and Ghana MoFA · Farmer Field School",
+        "url": "https://digital-media.fao.org/archive/GHANA--2025---Farmer-Field-School--FFS--training-on-Fall-Armyworm-management-2A6XC52WBR9B.html",
+        "fact": "Ghana MoFA field-school staff train farmers to scout and record fall armyworm observations."
+      }
+    ],
+    "check": "Distinguish fresh whorl damage and live larvae from old damage. Recommend representative scouting and MoFA confirmation before a control decision.",
+    "example": {
+      "summary": "Fresh damage inside the leaf whorl can point to fall armyworm. Check several parts of the field for signs of active feeding before deciding what to do.",
+      "steps": [
+        {
+          "action": "Walk across the field and inspect young leaves and whorls in several areas.",
+          "why": "Damage can be patchy, so one cluster of plants may give a misleading picture."
+        },
+        {
+          "action": "Record plants with fresh damage, fresh droppings or live caterpillars. Photograph any larvae you find.",
+          "why": "Fresh signs help tell current feeding apart from old injury. Photos help the extension officer confirm the insect."
+        },
+        {
+          "action": "Share your count and pictures with a district MoFA extension officer.",
+          "why": "The officer can confirm the pest and advise whether the crop stage and level of active damage call for action."
+        }
+      ],
+      "verify": "Confirm the insect and local treatment threshold with MoFA before choosing a control measure.",
+      "season_tip": ""
+    },
+    "soil": "Unsure",
+    "season": "Unsure"
+  },
+  {
+    "id": "GH-02",
+    "title": "Cocoa pods turning dark after rain",
+    "country": "Ghana",
+    "region": "Juaboso, Western North Region",
+    "crop": "Cocoa",
+    "stage": "Flowering / fruiting",
+    "preference": "Low-input / non-chemical first",
+    "question": "After several rainy days near Juaboso, dark patches are spreading on several cocoa pods. What low-cost steps should I take if I suspect black pod?",
+    "sources": [
+      {
+        "label": "Ghana COCOBOD · Integrated pest management plan",
+        "url": "https://cocobod.gh/resource_files/integrated-pest-management-plan-for-the-ghana-tree-crop-diversification-project.pdf#page=59",
+        "fact": "COCOBOD lists shade and canopy management, draining stagnant water, and removing diseased pods among cultural practices for black pod management."
+      }
+    ],
+    "check": "Treat black pod as a suspicion. Cover diseased pod removal, safe disposal with local advice, and canopy or drainage management. Confirm with COCOBOD.",
+    "example": {
+      "summary": "The spreading dark patches could be black pod. Photograph affected pods and ask a COCOBOD extension officer to confirm the cause.",
+      "steps": [
+        {
+          "action": "Inspect nearby trees and record which pods show expanding patches.",
+          "why": "Mapping the affected area helps the officer judge how widely the problem has spread."
+        },
+        {
+          "action": "Ask how to remove and dispose of affected pods locally. Keep them away from healthy pods.",
+          "why": "Removing confirmed diseased pods can reduce a source of new infections."
+        },
+        {
+          "action": "Clear blocked drains and discuss light pruning where the canopy is very dense.",
+          "why": "Better drainage and airflow help the plot dry after rain."
+        }
+      ],
+      "verify": "Contact local COCOBOD cocoa extension for diagnosis, disposal guidance and any approved control advice.",
+      "season_tip": ""
+    },
+    "soil": "Unsure",
+    "season": "Unsure"
+  },
+  {
+    "id": "CA-01",
+    "title": "Flea beetle damage in canola",
+    "country": "Canada",
+    "region": "Saskatoon area, Saskatchewan",
+    "crop": "Canola",
+    "stage": "Seedling / vegetative",
+    "preference": "Low-input / non-chemical first",
+    "question": "My canola near Saskatoon has small holes in the seed leaves shortly after emergence. What should I look at before deciding if it needs action?",
+    "sources": [
+      {
+        "label": "Government of Saskatchewan · Canola flea beetle management",
+        "url": "https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/crops-and-irrigation/insects/flea-beetle-management-for-canola-rapeseed-and-mustard-in-the-northern-great-plains",
+        "fact": "During early establishment, monitor cotyledons and first true leaves for damage. Assess current feeding, the area affected, and crop stage when applying provincial guidance."
+      }
+    ],
+    "check": "Check the seed leaves and first true leaves, field edge and interior, and active feeding. Use provincial guidance before any treatment decision.",
+    "example": {
+      "summary": "Small holes in new canola leaves can be a sign of flea beetles. Check whether feeding is still active and how much leaf area has been damaged.",
+      "steps": [
+        {
+          "action": "Inspect several spots at the field edge and farther inside the field.",
+          "why": "Damage can vary across the field. A heavily damaged edge alone does not tell you what is happening in the rest of the crop."
+        },
+        {
+          "action": "Look for jumping beetles and fresh pits on seed leaves and first true leaves.",
+          "why": "Current feeding on small plants can matter more than old holes on seedlings that have started growing well."
+        },
+        {
+          "action": "Estimate the damaged leaf area and recheck while seedlings are small.",
+          "why": "Tracking changes helps you compare real field damage with Saskatchewan's decision guidance."
+        }
+      ],
+      "verify": "Use Saskatchewan Agriculture guidance and consult a local agronomist if feeding increases quickly.",
+      "season_tip": "In spring, recheck small seedlings on warm, calm days when flea beetle feeding can increase."
+    },
+    "soil": "Unsure",
+    "season": "Spring"
+  },
+  {
+    "id": "CA-02",
+    "title": "Potato leaf spots after wet weather",
+    "country": "Canada",
+    "region": "Alliston, Ontario",
+    "crop": "Potato",
+    "stage": "Flowering / fruiting",
+    "preference": "No specific preference",
+    "question": "My potatoes near Alliston are bulking. I see dark, water-soaked leaf patches after several cool, wet days. How should I check for late blight?",
+    "sources": [
+      {
+        "label": "Agriculture and Agri-Food Canada · Crop Profile for Potato",
+        "url": "https://agriculture.canada.ca/sites/default/files/documents/2025-10/potato_CP_2023-en.pdf#page=31",
+        "fact": "Late blight can cause water-soaked gray-green leaf spots, spread rapidly in favourable conditions, and move in wind and rain. Symptoms can overlap with other problems, so field observations should be confirmed."
+      }
+    ],
+    "check": "Flag late blight as possible and time-sensitive. Record symptoms and contact an Ontario adviser or diagnostic lab promptly. Avoid treatment from a text-only diagnosis.",
+    "example": {
+      "summary": "Late blight is one possible cause of water-soaked patches after wet weather. Contact a local crop adviser promptly because the disease can spread quickly in favourable conditions.",
+      "steps": [
+        {
+          "action": "Photograph leaf spots, undersides of affected leaves and any marked stems.",
+          "why": "Clear images show how the lesions look and where they occur, which helps an adviser decide what to check."
+        },
+        {
+          "action": "Note where patches appear and whether they spread between checks.",
+          "why": "The pattern and speed of spread can help distinguish disease from other injury."
+        },
+        {
+          "action": "Contact Ontario crop extension or a diagnostic lab for sampling instructions.",
+          "why": "Several problems can look alike, and a timely diagnosis helps guide the next decision."
+        }
+      ],
+      "verify": "Follow local sampling instructions and confirm the cause before choosing a treatment.",
+      "season_tip": ""
+    },
+    "soil": "Unsure",
+    "season": "Unsure"
+  }
+]
