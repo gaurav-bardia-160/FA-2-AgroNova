@@ -1,6 +1,7 @@
 """AgroNova's Streamlit entry point."""
 
 import html
+import re
 import time
 from uuid import uuid4
 
@@ -27,7 +28,7 @@ from farming import (
     generate,
     parse_advice,
 )
-from pilot import record, save_feedback, totals
+from pilot import load_session, record, save_feedback, save_session, totals
 from settings import gemini_settings
 
 st.set_page_config(page_title="AgroNova | Smart Farming Assistant", page_icon="🌱", layout="wide")
@@ -134,12 +135,64 @@ st.html(f"""
 </section>
 """)
 
+if "sid" not in st.session_state:
+    raw_sid = str(st.query_params.get("sid", "")).strip()
+    sid = raw_sid if re.fullmatch(r"[A-Za-z0-9_-]{8,64}", raw_sid) else uuid4().hex[:16]
+    st.session_state.sid = sid
+    if raw_sid != sid:
+        st.query_params["sid"] = sid
+
+if "session_loaded" not in st.session_state:
+    st.session_state.session_loaded = True
+    saved_state = load_session(st.session_state.sid)
+    if saved_state:
+        saved_form = saved_state.get("form")
+        if isinstance(saved_form, dict):
+            if saved_form.get("country") in EXTENSION:
+                st.session_state.country = saved_form["country"]
+            if isinstance(saved_form.get("region"), str):
+                st.session_state.region = saved_form["region"]
+            if isinstance(saved_form.get("crop"), str):
+                st.session_state.crop = saved_form["crop"]
+            if saved_form.get("stage") in STAGES:
+                st.session_state.stage = saved_form["stage"]
+            if saved_form.get("soil") in SOILS:
+                st.session_state.soil = saved_form["soil"]
+            if saved_form.get("season") in SEASONS:
+                st.session_state.season = saved_form["season"]
+            if isinstance(saved_form.get("preferences"), list):
+                st.session_state.preferences = [p for p in saved_form["preferences"] if p in PREFERENCES]
+            if isinstance(saved_form.get("question"), str):
+                st.session_state.question = saved_form["question"]
+        if isinstance(saved_state.get("recent_answers"), list):
+            st.session_state.recent_answers = saved_state["recent_answers"][:12]
+        if isinstance(saved_state.get("answer"), dict):
+            st.session_state.answer = saved_state["answer"]
+
 if "recent_answers" not in st.session_state:
     previous = st.session_state.get("answer")
     if previous:
         previous["id"] = uuid4().hex
         previous["rated"] = st.session_state.get("rated_answer") == st.session_state.get("answer_sequence")
     st.session_state.recent_answers = [previous] if previous else []
+
+
+def persist_session():
+    state = {
+        "form": {
+            "country": st.session_state.get("country", "India"),
+            "region": st.session_state.get("region", ""),
+            "crop": st.session_state.get("crop", ""),
+            "stage": st.session_state.get("stage", STAGES[0]),
+            "soil": st.session_state.get("soil", SOILS[0]),
+            "season": st.session_state.get("season", SEASONS[0]),
+            "preferences": list(st.session_state.get("preferences", [])),
+            "question": st.session_state.get("question", ""),
+        },
+        "answer": st.session_state.get("answer"),
+        "recent_answers": st.session_state.get("recent_answers", [])[:12],
+    }
+    save_session(st.session_state.sid, state)
 
 
 def show_answer(advice, context, sources, mode, *, model_version="", elapsed_ms=None):
@@ -156,6 +209,7 @@ def show_answer(advice, context, sources, mode, *, model_version="", elapsed_ms=
     st.session_state.recent_answers = [answer, *st.session_state.recent_answers[:11]]
     saved = record(context["country"], mode, "answer", elapsed_ms=elapsed_ms)
     st.session_state.pilot_unavailable = not saved
+    persist_session()
 
 
 def load_example(case):
@@ -170,11 +224,15 @@ def clear_question():
     st.session_state.question = ""
     st.session_state.pop("form_message", None)
     st.session_state.pop("answer", None)
+    persist_session()
 
 
 def show_previous(answer):
     st.session_state.pop("form_message", None)
     st.session_state.answer = answer
+    for key, value in answer.get("context", {}).items():
+        st.session_state[key] = value
+    persist_session()
 
 
 def advice_text(answer):
@@ -233,6 +291,10 @@ def render_feedback(answer):
                     )
                     if saved:
                         answer["rated"] = True
+                        for item in st.session_state.recent_answers:
+                            if item.get("id") == answer_id:
+                                item["rated"] = True
+                        persist_session()
                         st.rerun()
                     st.warning("Feedback could not be saved. Please try again.")
 
@@ -338,6 +400,7 @@ with field_column:
                 st.session_state.form_message = str(error)
                 saved = record(country, "Gemini", "error")
                 st.session_state.pilot_unavailable = not saved
+        persist_session()
 
     if message := st.session_state.get("form_message"):
         st.warning(message)
