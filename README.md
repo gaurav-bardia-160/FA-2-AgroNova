@@ -5,7 +5,7 @@
 [![Gemini](https://img.shields.io/badge/Gemini-3.5_Flash--Lite-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite)
 [![GitHub](https://img.shields.io/badge/GitHub-FA--2--AgroNova-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gaurav-bardia-160/FA-2-AgroNova-now-)
 
-> **🌐 Live Web Application:** *Add your deployed Streamlit Community Cloud URL here once published (e.g., `https://your-app-name.streamlit.app/`).*
+> **🌐 Live Web Application:** `[https://your-app-name.streamlit.app/](https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/)`).*
 
 ---
 
