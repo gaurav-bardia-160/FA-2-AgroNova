@@ -35,71 +35,114 @@ st.set_page_config(page_title="AgroNova | Smart Farming Assistant", page_icon="�
 
 st.html("""
 <style>
-.block-container {max-width: 1180px; padding: 1.75rem 2.2rem 3.2rem}
+.block-container {max-width: 1180px; padding: 1.65rem 2.2rem 3.2rem}
 header[data-testid="stHeader"] {background: transparent}
 .st-key-farmForm, .st-key-advicePanel {
-  background: #fffefa;
-  border-radius: 1rem !important;
-  box-shadow: 0 1px 2px rgb(25 55 43 / 0.05), 0 10px 28px rgb(25 55 43 / 0.04);
+  background: linear-gradient(180deg, #fffefb 0%, #fcfbf4 100%);
+  border-radius: 1.1rem !important;
+  border: 1px solid #d9e3d2 !important;
+  box-shadow: 0 2px 4px rgb(19 55 40 / 0.04), 0 14px 34px rgb(19 55 40 / 0.06);
 }
-.st-key-farmForm {padding: 1.35rem 1.4rem !important}
-.st-key-advicePanel {padding: 1.35rem 1.4rem !important}
+.st-key-farmForm {padding: 1.4rem 1.45rem !important}
+.st-key-advicePanel {padding: 1.4rem 1.45rem !important}
 .topbar {display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-bottom:1rem; flex-wrap:wrap}
-.brand {display:flex; align-items:center; gap:.65rem; font-weight:750; font-size:1.15rem; letter-spacing:-.025em; color:#19372b}
-.brand-icon {background:linear-gradient(135deg,#1d4631,#347449); color:#f5f8e9; display:grid; place-items:center; width:2.15rem;
-             height:2.15rem; border-radius:.65rem; font-size:1rem; box-shadow:0 2px 6px rgb(29 70 49 / 0.25)}
-.status-pill {font-size:.78rem; font-weight:650; padding:.3rem .75rem; border-radius:999px; border:1px solid #cfe0c9;
-              background:#edf5ea; color:#1f4a30; display:inline-flex; align-items:center; gap:.4rem}
-.status-pill.offline {background:#f7f2e4; border-color:#e5d7b3; color:#6b5218}
-.status-dot {width:.48rem; height:.48rem; border-radius:50%; background:#2e854d; display:inline-block}
-.status-pill.offline .status-dot {background:#b7831b}
-.hero {background:linear-gradient(112deg,#133728 38%,#24543c 78%,#2f6b4b); color:#f5f5e9; border-radius:1.25rem;
-       padding:2.3rem 2.5rem; margin-bottom:1rem; position:relative; overflow:hidden;
-       box-shadow:0 12px 30px rgb(19 55 40 / 0.14)}
+.brand {display:flex; align-items:center; gap:.7rem; font-weight:800; font-size:1.18rem; letter-spacing:-.025em; color:#153426}
+.brand-icon {background:linear-gradient(135deg,#18422d,#378251); color:#f7fae9; display:grid; place-items:center; width:2.25rem;
+             height:2.25rem; border-radius:.7rem; font-size:1.05rem; box-shadow:0 4px 12px rgb(31 94 58 / 0.28)}
+.status-pill {font-size:.78rem; font-weight:700; padding:.34rem .85rem; border-radius:999px; border:1px solid #bfe0c6;
+              background:linear-gradient(180deg,#f1faef,#e3f4e3); color:#174a2c; display:inline-flex; align-items:center; gap:.45rem;
+              box-shadow:0 2px 8px rgb(34 107 63 / 0.10)}
+.status-pill.offline {background:linear-gradient(180deg,#fbf6e7,#f5ebd0); border-color:#e5d2a4; color:#6b4e14; box-shadow:none}
+.status-dot {width:.52rem; height:.52rem; border-radius:50%; background:#23944c; display:inline-block; box-shadow:0 0 0 3px rgb(35 148 76 / 0.18)}
+.status-pill.offline .status-dot {background:#c28718; box-shadow:none}
+@media (prefers-reduced-motion: no-preference) {
+  .status-pill:not(.offline) .status-dot {animation: pulse-dot 2.4s ease-in-out infinite}
+}
+@keyframes pulse-dot {
+  0%, 100% {box-shadow: 0 0 0 2px rgb(35 148 76 / 0.22)}
+  50% {box-shadow: 0 0 0 6px rgb(35 148 76 / 0.05)}
+}
+.hero {background:linear-gradient(125deg,#0d2b1f 0%,#194732 52%,#2c6d4c 100%); color:#f5f5e9; border-radius:1.35rem;
+       padding:2.35rem 2.55rem; margin-bottom:1.1rem; position:relative; overflow:hidden;
+       box-shadow:0 16px 38px rgb(13 43 31 / 0.20)}
+.hero:before {content:""; position:absolute; top:-4rem; right:10%; width:20rem; height:20rem; border-radius:50%;
+              background:radial-gradient(circle, rgb(184 226 146 / 0.22) 0%, transparent 70%); pointer-events:none}
 .hero:after {content:""; position:absolute; right:-5rem; bottom:-14rem; width:35rem; height:35rem;
              border-radius:50%; transform:rotate(-20deg);
-             background:repeating-radial-gradient(ellipse at center, transparent 0 17px,#dce5ae30 18px 19px,transparent 20px 26px);
+             background:repeating-radial-gradient(ellipse at center, transparent 0 17px,#dce5ae34 18px 19px,transparent 20px 26px);
              pointer-events:none}
-.hero-content {position:relative; z-index:1; max-width:44rem}
-.hero h1 {font-family:Georgia,serif; font-size:clamp(1.85rem,1.25rem + 2.8vw,3.45rem); font-weight:400;
-          color:#fbf9e9; margin:0; padding:0; line-height:1.05; letter-spacing:-.045em}
-.hero p {color:#e7f0dc; margin:.9rem 0 0; max-width:38rem; font-size:1.02rem; line-height:1.55}
-.regions {margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:.45rem}
-.regions span {border:1px solid #e0ebc65e; background:rgb(23 60 42 / 0.72); color:#f2f4e6;
-               border-radius:999px; font-size:.78rem; font-weight:550; padding:.3rem .75rem}
-.onboarding {display:grid; gap:.75rem; margin-bottom:.65rem}
-.onboarding-head {padding:1.05rem 1.15rem; background:#f2f5ea; border:1px solid #dce4d6; border-radius:.85rem; color:#1f3b2c}
-.onboarding-head strong {display:block; margin-bottom:.25rem; font-size:1.03rem}
+.hero-content {position:relative; z-index:1; max-width:45rem}
+.hero h1 {font-family:Georgia,serif; font-size:clamp(1.9rem,1.3rem + 2.8vw,3.5rem); font-weight:400;
+          color:#fcfaf0; margin:0; padding:0; line-height:1.05; letter-spacing:-.045em; text-shadow:0 2px 12px rgb(0 0 0 / 0.16)}
+.hero p {color:#e7f2dd; margin:.9rem 0 0; max-width:39rem; font-size:1.03rem; line-height:1.55}
+.regions {margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:.5rem}
+.regions span {border:1px solid #e7f2cf66; background:rgb(255 255 255 / 0.10); backdrop-filter:blur(8px);
+               color:#f6f9ec; border-radius:999px; font-size:.79rem; font-weight:600; padding:.34rem .82rem}
+.onboarding {display:grid; gap:.8rem; margin-bottom:.75rem}
+.onboarding-head {padding:1.1rem 1.2rem; background:linear-gradient(135deg,#f1f6eb,#f8faf3); border:1px solid #d7e3cf; border-radius:.9rem; color:#1d3b2b}
+.onboarding-head strong {display:block; margin-bottom:.25rem; font-size:1.05rem}
 .onboarding-head p {margin:0; font-size:.93rem; line-height:1.45; color:#355243}
-.guide-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.6rem}
-.guide-step {background:#fafaf4; border:1px solid #e2e8dc; border-radius:.75rem; padding:.75rem .85rem}
-.guide-num {display:inline-grid; place-items:center; width:1.35rem; height:1.35rem; border-radius:999px;
-            background:#347449; color:#fff; font-size:.74rem; font-weight:700; margin-bottom:.35rem}
-.guide-step strong {display:block; font-size:.87rem; color:#19372b; margin-bottom:.15rem}
-.guide-step span {display:block; font-size:.81rem; color:#496154; line-height:1.35}
-.advice-header {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.7rem}
-.advice-label {background:#dff0dc; color:#1d4a2b; padding:.26rem .72rem; border-radius:999px;
+.guide-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.65rem}
+.guide-step {background:#fcfcf7; border:1px solid #dde6d6; border-radius:.85rem; padding:.85rem .9rem;
+             transition:transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out}
+.guide-num {display:inline-grid; place-items:center; width:1.45rem; height:1.45rem; border-radius:999px;
+            background:linear-gradient(135deg,#245e3b,#3b8856); color:#fff; font-size:.76rem; font-weight:700; margin-bottom:.4rem}
+.guide-step strong {display:block; font-size:.89rem; color:#163426; margin-bottom:.15rem}
+.guide-step span {display:block; font-size:.81rem; color:#496154; line-height:1.38}
+.advice-header {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.55rem}
+.advice-label {background:#dff0dc; color:#1d4a2b; padding:.28rem .78rem; border-radius:999px;
                display:inline-block; font-size:.77rem; font-weight:700; letter-spacing:.01em}
-.advice-label.live {background:#d9efe6; color:#114b37; border:1px solid #b5decb}
-.model-chip {font-size:.75rem; color:#4b6255; background:#f1f3ea; padding:.22rem .6rem; border-radius:999px}
-.advice-meta {font-size:1rem; font-weight:650; color:#19372b; margin:0 0 .75rem}
-.advice-summary {background:#f3f7ee; border-left:4px solid #347449; border-radius:.55rem; padding:.85rem 1rem;
-                 margin-bottom:.85rem; color:#1d3528; font-size:.96rem; line-height:1.55}
-.step-list {display:grid; gap:.65rem; margin:.4rem 0 .9rem}
-.step-card {background:#fcfcf8; border:1px solid #dfe7d9; border-radius:.85rem; padding:.85rem .95rem}
-.step-head {display:flex; align-items:flex-start; gap:.65rem}
-.step-num {flex:0 0 auto; width:1.6rem; height:1.6rem; border-radius:999px; background:#235737; color:#fbf9e9;
-           display:grid; place-items:center; font-size:.82rem; font-weight:700; margin-top:.05rem}
-.step-action {font-weight:650; color:#163325; font-size:.95rem; line-height:1.45}
-.step-why {margin:.45rem 0 0 2.25rem; padding:.45rem .7rem; background:#f2f5ec; border-radius:.5rem;
-           font-size:.87rem; color:#314d3e; line-height:1.45}
-.step-why strong {color:#214b32}
-.callout-card {border-radius:.75rem; padding:.75rem .9rem; margin-bottom:.65rem; font-size:.9rem; line-height:1.45}
-.callout-card strong {display:block; margin-bottom:.2rem; font-size:.84rem; text-transform:uppercase; letter-spacing:.03em}
-.callout-season {background:#eef5ec; border:1px solid #d5e4d1; color:#1e432d}
-.callout-verify {background:#fbf6e8; border:1px solid #eadbb6; color:#574011}
+.advice-label.live {background:linear-gradient(135deg,#d6f3e4,#c7ebd9); color:#0f4a34; border:1px solid #a3d9bf;
+                    box-shadow:0 2px 8px rgb(20 96 66 / 0.12)}
+.model-chip {font-size:.75rem; font-weight:600; color:#475f51; background:#eff3e8; border:1px solid #dce4d4; padding:.24rem .65rem; border-radius:999px}
+.advice-meta {font-size:1.06rem; font-weight:700; color:#153426; margin:0 0 .45rem}
+.context-chips {display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.8rem}
+.context-chip {font-size:.74rem; font-weight:600; color:#2b4f3b; background:#f0f5ea; border:1px solid #dbe5d3;
+               padding:.2rem .58rem; border-radius:999px}
+.advice-summary {background:linear-gradient(135deg,#f1f7ec,#f7faf2); border-left:4px solid #2e7849; border-radius:.65rem;
+                 padding:.9rem 1.05rem; margin-bottom:.9rem; color:#193527; font-size:.96rem; line-height:1.58}
+.step-list {display:grid; gap:.7rem; margin:.45rem 0 .95rem}
+.step-card {background:#fcfcf8; border:1px solid #dce6d5; border-radius:.9rem; padding:.9rem 1rem;
+            box-shadow:0 1px 3px rgb(25 55 43 / 0.04);
+            transition:transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out}
+.step-head {display:flex; align-items:flex-start; gap:.7rem}
+.step-num {flex:0 0 auto; width:1.7rem; height:1.7rem; border-radius:999px;
+           background:linear-gradient(135deg,#1d5233,#388252); color:#fbf9e9;
+           display:grid; place-items:center; font-size:.82rem; font-weight:700; margin-top:.05rem;
+           box-shadow:0 2px 6px rgb(29 82 51 / 0.25)}
+.step-action {font-weight:650; color:#153325; font-size:.96rem; line-height:1.45}
+.step-why {margin:.5rem 0 0 2.4rem; padding:.5rem .78rem; background:#f1f5eb; border-radius:.55rem;
+           font-size:.87rem; color:#2f4c3d; line-height:1.48; border-left:2px solid #9dc4a8}
+.step-why strong {color:#1f4d32}
+.callout-card {border-radius:.8rem; padding:.8rem .95rem; margin-bottom:.7rem; font-size:.9rem; line-height:1.48}
+.callout-card strong {display:block; margin-bottom:.2rem; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em}
+.callout-season {background:linear-gradient(135deg,#edf6eb,#f4faf2); border:1px solid #cfe2cb; color:#1c432c}
+.callout-verify {background:linear-gradient(135deg,#fcf7e8,#fdf9ee); border:1px solid #ead8ad; color:#574011}
+[data-testid="stMetric"] {
+  background:#fffefa; border:1px solid #dce4d6; border-radius:.85rem; padding:.75rem .9rem;
+  box-shadow:0 1px 3px rgb(25 55 43 / 0.04);
+}
+.stButton > button, .stFormSubmitButton > button, .stDownloadButton > button, .stLinkButton > a {
+  border-radius:.7rem !important;
+  transition:transform 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+.stButton > button:active, .stFormSubmitButton > button:active, .stDownloadButton > button:active {transform:scale(0.985)}
+:where(.stButton > button, .stFormSubmitButton > button, .stDownloadButton > button, .stLinkButton > a):focus-visible {
+  outline:2px solid #235737 !important; outline-offset:2px !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-step:hover, .step-card:hover {transform:translateY(-2px); border-color:#b7cfb8; box-shadow:0 8px 20px rgb(25 55 43 / 0.08)}
+  .stButton > button:hover, .stFormSubmitButton > button:hover, .stDownloadButton > button:hover, .stLinkButton > a:hover {
+    transform:translateY(-1px); box-shadow:0 4px 12px rgb(25 55 43 / 0.10);
+  }
+  .advice-summary, .step-card, .callout-card {animation:card-enter 260ms ease-out both}
+}
+@keyframes card-enter {
+  from {opacity:0; translate:0 8px}
+  to {opacity:1; translate:0 0}
+}
 @media (max-width:640px) {
-  .block-container {padding:1.1rem .85rem 2rem}
+  .block-container {padding:1.05rem .85rem 2rem}
   .hero {padding:1.45rem 1.35rem; border-radius:1rem}
   .hero:after {opacity:.55; right:-17rem}
   .st-key-farmForm, .st-key-advicePanel {padding:.95rem !important}
@@ -444,9 +487,15 @@ with advice_column:
             badge_class = "advice-label" if is_sample else "advice-label live"
             model_chip = f'<span class="model-chip">Model: {html.escape(answer["model_version"])}</span>' if answer["model_version"] else ""
             meta = f"{html.escape(context['region'])}, {html.escape(context['country'])} · {html.escape(context['crop'])}"
+            chip_values = [
+                v for v in (context.get("stage"), context.get("soil"), context.get("season"))
+                if v and v != "Unsure"
+            ] + list(context.get("preferences") or [])
+            chips_html = "".join(f'<span class="context-chip">{html.escape(item)}</span>' for item in chip_values)
+            chips_block = f'<div class="context-chips">{chips_html}</div>' if chips_html else ""
             st.html(
                 f'<div class="advice-header"><span class="{badge_class}">{badge}</span>{model_chip}</div>'
-                f'<p class="advice-meta">{meta}</p>'
+                f'<p class="advice-meta">{meta}</p>{chips_block}'
             )
             with st.expander("Question answered"):
                 st.text(context["question"])
@@ -459,7 +508,7 @@ with advice_column:
                 for number, step in enumerate(advice["steps"], start=1)
             )
             season_html = (
-                f'<div class="callout-card callout-season"><strong>Season check</strong>{html.escape(advice["season_tip"])}</div>'
+                f'<div class="callout-card callout-season"><strong>🌦️ Season check</strong>{html.escape(advice["season_tip"])}</div>'
                 if advice.get("season_tip")
                 else ""
             )
@@ -467,7 +516,7 @@ with advice_column:
                 f'<div class="advice-summary">{html.escape(advice["summary"])}</div>'
                 f'<div class="step-list">{steps_html}</div>'
                 f'{season_html}'
-                f'<div class="callout-card callout-verify"><strong>Check locally</strong>{html.escape(advice["verify"])}</div>'
+                f'<div class="callout-card callout-verify"><strong>🔍 Check locally</strong>{html.escape(advice["verify"])}</div>'
             )
             st.caption(LOCAL_CHECK)
             if answer["sources"]:
