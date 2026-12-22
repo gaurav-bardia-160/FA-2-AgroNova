@@ -96,7 +96,7 @@ Live run completed across all 6 cases (`12/12` requests returned `status: "ok"` 
 
 Add screenshots of the deployed **Streamlit Community Cloud** app under `evidence/` (`evidence/desktop.png` and `evidence/mobile.png`) without exposing secrets, and record test details here:
 
-- **Public Streamlit Cloud URL**: *Pending deployment*
-- **GitHub Repository URL**: *Pending publication*
+- **Public Streamlit Cloud URL**: [https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/](https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/)
+- **GitHub Repository URL**: [https://github.com/gaurav-bardia-160/FA-2-AgroNova](https://github.com/gaurav-bardia-160/FA-2-AgroNova)
 - **Desktop test** (browser, OS, form submission, live Gemini advice, feedback checklist): *Pending*
 - **Mobile test** (device, browser, responsive layout, source links, feedback submission): *Pending*

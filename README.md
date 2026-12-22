@@ -1,11 +1,12 @@
 # 🌱 AgroNova: Smart Farming Assistant
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.12-3B82F6?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/release/python-3120/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-Framework-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Gemini](https://img.shields.io/badge/Gemini-3.5_Flash--Lite-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite)
-[![GitHub](https://img.shields.io/badge/GitHub-FA--2--AgroNova-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gaurav-bardia-160/FA-2-AgroNova-now-)
+[![GitHub](https://img.shields.io/badge/GitHub-FA--2--AgroNova-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/gaurav-bardia-160/FA-2-AgroNova)
 
-> **🌐 Live Web Application:** `[https://your-app-name.streamlit.app/](https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/)`).*
+> **🌐 Live Web Application:** [**Click Here to Launch AgroNova on Streamlit Cloud**](https://fa-2-agronova-eetvv2kqt5alqykqfqpl6f.streamlit.app/)
 
 ---
 
@@ -129,7 +130,7 @@ python validate.py
 ```
 
 ### Deploy on Streamlit Community Cloud
-1. Open [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, select `gaurav-bardia-160/FA-2-AgroNova-now-` (`main`), and set the entry point to `app.py`.
+1. Open [Streamlit Community Cloud](https://share.streamlit.io/), choose **Create app**, select `gaurav-bardia-160/FA-2-AgroNova` (`main`), and set the entry point to `app.py`.
 2. Under **Advanced settings**, select **Python 3.12** and add your key in **Secrets** (never commit real keys to `.env.example` or GitHub):
    ```toml
    GEMINI_API_KEY = "replace-with-your-key"
