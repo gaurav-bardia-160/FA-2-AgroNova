@@ -207,16 +207,6 @@ with st.sidebar:
         "Response length (steps)", 1, MAX_STEPS, DEFAULT_STEPS,
         help="Sets the maximum number of numbered actions in a live answer.",
     )
-    with st.expander("Session history"):
-        if not st.session_state.recent_answers:
-            st.caption("Your answers will appear here during this session.")
-        for past_answer in st.session_state.recent_answers:
-            old_context = past_answer["context"]
-            st.button(
-                f"{old_context['crop']} · {old_context['region']} · {past_answer['mode']}",
-                key=f"history_{past_answer['id']}", on_click=show_previous, args=(past_answer,),
-                width="stretch",
-            )
 
 field_column, advice_column = st.columns([1.06, 1], gap="medium")
 with field_column:
@@ -308,6 +298,18 @@ with field_column:
 
     if message := st.session_state.get("form_message"):
         st.warning(message)
+
+with st.sidebar:
+    with st.expander("Session history"):
+        if not st.session_state.recent_answers:
+            st.caption("Your answers will appear here during this session.")
+        for past_answer in st.session_state.recent_answers:
+            old_context = past_answer["context"]
+            st.button(
+                f"{old_context['crop']} · {old_context['region']} · {past_answer['mode']}",
+                key=f"history_{past_answer['id']}", on_click=show_previous, args=(past_answer,),
+                width="stretch",
+            )
 
 with advice_column:
     with st.container(border=True, key="advicePanel"):
